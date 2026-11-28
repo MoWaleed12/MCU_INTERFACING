@@ -1,48 +1,50 @@
-# AVR Microcontroller Interfacing Projects
+# Microcontroller Interfacing Projects
 
-A collection of independent AVR embedded C examples covering keypad input, seven-segment output, temperature sensing, displays, serial communication, and non-volatile storage.
+A collection of embedded systems projects, from AVR peripheral interfacing to ESP32-based predictive maintenance. Each project is maintained as a separate firmware application.
 
 ## Projects
 
-| Project | Location | Summary |
-| --- | --- | --- |
-| 4×4 Keypad Calculator | Hello.X/ | A single-digit calculator that reads a matrix keypad and displays output on a common-cathode seven-segment display. |
-| Vaccine Fridge Monitor | vaccine-fridge/ | A temperature-monitoring prototype with LCD, status indicators, EEPROM logging, and UART reporting. |
+| Project | Directory | Platform | Overview |
+| --- | --- | --- | --- |
+| 4×4 Keypad Calculator | [Hello.X/](Hello.X/) | AVR, MPLAB X | Single-digit calculator using a matrix keypad and a common-cathode seven-segment display. |
+| PredictEdge | [PredictEdge/](PredictEdge/) | ESP32, PlatformIO | Industrial equipment monitoring prototype combining temperature, current, and vibration signals with a local risk estimate and an optional webhook path. |
 
-These are separate examples and are not linked into one firmware image.
+## PredictEdge
 
-## 4×4 Keypad Calculator
+PredictEdge monitors equipment signals with an ESP32 and displays readings and risk information on an OLED. The firmware integrates a MAX6675 thermocouple interface, ACS712 current sensor, MPU6050 accelerometer/gyroscope, and an SSD1306 display. It includes a lightweight generated model and a persistent outbox for queued events.
 
-The MPLAB X project in Hello.X/ accepts one digit for each operand and supports addition, subtraction, multiplication, and division. Press = to calculate. The display can show a single digit; results above 9 are represented by a fixed segment pattern rather than multiple digits. Negative subtraction results currently display as 0, and division by zero is not handled explicitly. The . key resets the input state and clears the display.
-
-### Project modules
-
-- main.c — calculator state and operation flow.
-- KEYPADMO.c and KEYPADMO.h — keypad scanning and key input.
-- Segments.c and Segments.h — seven-segment display functions.
-- GPIO_interface.h and GPIO_program.c — GPIO interface and implementation.
-- STD_TYPES.h and BIT_MATH.h — shared type and bit-operation helpers.
-- nbproject/ and Makefile — MPLAB X project configuration and generated build rules.
+The project is a curated copy of work from [maro340ahmed-glitch/PredictEdge](https://github.com/maro340ahmed-glitch/PredictEdge). Team attribution is documented in the project README.
 
 ### Build
 
-1. Install MPLAB X IDE and the AVR toolchain that matches the project configuration.
+1. Install PlatformIO Core or the VS Code PlatformIO extension.
+2. Open the PredictEdge/ directory as the PlatformIO project.
+3. Set your Wi-Fi values in src/main.cpp and review the sensor pins for your hardware.
+4. Build and upload to an ESP32 DevKit V1 using PlatformIO.
+
+Network credentials and webhook settings in this repository are placeholders. Webhook delivery is disabled by default. Configure any endpoint and credentials locally; do not commit secrets.
+
+### Model and validation notes
+
+- The included training script generates a model from synthetic data unless a dataset is supplied, so its metrics are not evidence of field performance.
+- The training script summarizes at a different interval from the firmware. Align these settings and validate with representative equipment data before relying on the score.
+- This is a prototype and has not been validated as a safety system or for unattended industrial control.
+- The upstream repository also contains an automation export with an exposed credential. That export is intentionally excluded from this copy. The credential should be rotated by its owner.
+
+## 4×4 Keypad Calculator
+
+The MPLAB X project in Hello.X/ accepts one digit for each operand and supports addition, subtraction, multiplication, and division. Press = to calculate. The display shows a single digit; results above 9 use a fixed segment pattern rather than multiple digits. Negative subtraction results currently display as 0, and division by zero is not handled explicitly. The . key resets the input state and clears the display.
+
+### Build
+
+1. Install MPLAB X IDE and the AVR toolchain matching the project configuration.
 2. Open Hello.X/ as an existing project.
-3. Build the project in MPLAB X, then program the target hardware using the matching device and wiring configuration.
+3. Build in MPLAB X and program the target using the matching device and wiring configuration.
 
-The firmware defines F_CPU as 16 MHz in Hello.X/main.c. The hardware setup requires a 4×4 keypad and a common-cathode, single-digit seven-segment display.
-
-## Vaccine Fridge Monitor
-
-The source is in vaccine-fridge/main.c. It is intended to read a temperature sensor, show the reading on an LCD, indicate status with LEDs and a buzzer, log events to EEPROM, and report readings over UART. The repository also includes the wiring reference and system schematic below.
-
-![Vaccine fridge wiring and pinout](./Screenshot%202026-10-05%20105412.png)
-
-![Vaccine fridge system schematic](./Screenshot%202026-10-05%20135743.png)
-
-**Prototype status:** This example is not build-ready or validated for real cold-chain monitoring. Its external driver headers and bit-operation helpers are not included (including uart.h, spi.h, i2c.h, hal_eeprom.h, hal_lcd.h, and hal_temp.h). The temperature-state and EEPROM logging logic also need review before use.
+The firmware defines F_CPU as 16 MHz. Hardware requires a 4×4 keypad and a common-cathode, single-digit seven-segment display.
 
 ## Repository notes
 
-- The calculator project includes an MPLAB X Makefile; no automated build or hardware tests are included.
-- No license file is provided yet.
+- The projects are independent and are not linked into one firmware image.
+- No automated build or hardware tests are included.
+- No license file is provided; all rights remain with the respective contributors unless a license is added.
