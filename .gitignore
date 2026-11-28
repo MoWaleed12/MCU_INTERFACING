@@ -3,6 +3,19 @@
 /Hello.X/dist/
 /Hello.X/nbproject/private/
 
+# PlatformIO generated output
+/PredictEdge/.pio/
+
+# Python caches and local environment
+__pycache__/
+*.py[cod]
+.venv/
+
+# PredictEdge training data and generated reports
+/PredictEdge/machine_data.csv
+/PredictEdge/training_metrics.json
+/PredictEdge/model_parity_test.csv
+
 # Compiled firmware and intermediates
 *.o
 *.elf
